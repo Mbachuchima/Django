@@ -1,0 +1,45 @@
+{% extends 'posts/base.html' %}{% load static %}{% block content %}<div class="min-h-screen bg-gray-50 py-4">
+    <div class="max-w-2xl mx-auto">
+        <!-- Post Header like Twitter profile -->
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">U</span>
+                </div>
+                <div>
+                    <h2 class="font-bold text-gray-900">{{ post.author.username|default:"User" }}</h2>
+                    <p class="text-sm text-gray-500">@{{ post.author.username|default:"user" }} · {{ post.created_at|date:'M j, Y · h:i A' }}</p>
+                </div>
+            </div>
+            <div class="flex space-x-2">
+                <a href="{% url 'post_edit' post.pk %}" class="p-2 hover:bg-gray-100 rounded-full transition">
+                    <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                </a>
+                <a href="{% url 'post_delete' post.pk %}" class="p-2 hover:bg-gray-100 rounded-full transition">
+                    <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                </a>
+            </div>
+        </div>
+
+    <!-- Post Content Card like a Tweet -->
+    <div class="bg-white border border-gray-200 rounded-2xl p-6 mb-4 shadow-sm hover:shadow-md transition-shadow">
+        {% if post.title %}
+        <h1 class="text-xl font-bold text-gray-900 mb-3 break-words">{{ post.title }}</h1>
+        {% endif %}
+        <div class="text-gray-900 leading-relaxed whitespace-pre-wrap">
+            {{ post.content|linebreaksbr }}
+        </div>
+    </div>
+
+    <!-- Action Buttons like Twitter -->
+    <div class="flex justify-between pt-3 border-t border-gray-200">
+        <div class="flex-1 flex justify-center">
+            <a href="{% url 'home' %}" class="group flex items-center space-x-2 text-gray-500 hover:text-blue-500 transition">
+                <svg class="w-5 h-5 group-hover:fill-blue-500" fill="currentColor" viewBox="0 0 24 24"><path d="M14.046 2.242l-4.912-.279L1.716 8.271 8.05 19.758l2.285-2.907-.006.388c0 4.273 3.306 7.68 7.305 7.68 1.789 0 3.356-.63 4.63-1.733L22.28 9.378c.59-3.08-.772-5.47-3.227-5.47-.182 0-.365.011-.54.033L14.046 2.242"></path></svg>
+                <span class="text-sm font-medium">Back to Feed</span>
+            </a>
+        </div>
+    </div>
+</div></div>
+{% endblock %}
+

@@ -1,0 +1,52 @@
+{% extends 'posts/base.html' %}{% load static %}{% block content %}<div class="min-h-screen bg-gray-50 py-4">
+    <div class="max-w-2xl mx-auto">
+        <!-- Confirmation Header like Twitter alert -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-6 mb-4 shadow-sm">
+            <div class="flex items-start space-x-3 mb-4">
+                <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h2 class="font-bold text-gray-900 text-sm mb-1">Delete post?</h2>
+                    <p class="text-sm text-gray-500">This can’t be undone and will be removed from your profile, the home timeline of anyone who follows you, and from search results.</p>
+                </div>
+            </div>
+
+        <!-- Post Preview like a Tweet -->
+        <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-4">
+            <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span class="text-white font-bold text-xs">U</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="font-bold text-gray-900 text-sm">{{ post.author.username|default:"User" }}</span>
+                        <span class="text-gray-500 text-sm">@{{ post.author.username|default:"user" }}</span>
+                    </div>
+                    {% if post.title %}
+                    <h3 class="text-sm font-semibold text-gray-900 mb-1 break-words">{{ post.title }}</h3>
+                    {% endif %}
+                    <p class="text-gray-900 text-sm leading-relaxed">{{ post.content|truncatewords:20 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons like Twitter destructive actions -->
+        <div class="flex justify-between pt-2 border-t border-gray-200">
+            <a href="{% url 'post_detail' post.pk %}"
+               class="text-blue-500 hover:text-blue-600 text-sm font-medium transition">
+                Cancel
+            </a>
+            <form method="post" class="inline">
+                {% csrf_token %}
+                <button 
+                    type="submit"
+                    class="bg-red-500 hover:bg-red-600 text-white font-semibold py-1.5 px-4 rounded-full text-sm transition">
+                    Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div></div>
+{% endblock %}
+
